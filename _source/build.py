@@ -76,7 +76,7 @@ def nav_items():
         ("/resources/", "Resources"),
     ]
 
-TRIP_END = datetime.date(2026, 11, 29)
+TRIP_END = datetime.date(2026, 11, 28)
 
 def trip_bar(path="/"):
     if datetime.date.today() > TRIP_END or path == "/orlando-kissimmee/":
