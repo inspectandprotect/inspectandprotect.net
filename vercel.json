@@ -10,11 +10,6 @@
       "source": "/index.html",
       "destination": "/",
       "permanent": true
-    },
-    {
-      "source": "/orlando-kissimmee/",
-      "destination": "/",
-      "permanent": false
     }
   ]
 }

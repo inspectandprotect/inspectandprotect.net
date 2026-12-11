@@ -78,12 +78,26 @@ def nav_items():
 
 TRIP_END = datetime.date(2026, 11, 28)
 
+AWAY_START, AWAY_END = datetime.date(2026, 12, 14), datetime.date(2026, 12, 22)
+AWAY_MSG = "Fully booked Mon, Dec 14 – Tue, Dec 22."
+BACK_MSG = "Back open for home inspections, wind mitigation and 4-point inspections Wed, Dec 23."
+
 def trip_bar(path="/"):
-    if datetime.date.today() > TRIP_END or path == "/orlando-kissimmee/":
+    if datetime.date.today() > TRIP_END and datetime.date.today() > AWAY_END:
+        return ""
+    if datetime.date.today() <= AWAY_END:
+        return (f'<div class="trip-bar"><div class="wrap"><strong>{AWAY_MSG}</strong> {BACK_MSG} '
+                '<a href="/contact/">Book Dec 23 or later &rarr;</a></div></div>')
+    if path == "/orlando-kissimmee/":
         return ""
     return ('<div class="trip-bar"><div class="wrap"><strong>In Orlando, Kissimmee &amp; the surrounding area Tue, Nov 24 – Sun, Nov 29.</strong> '
             'Book a wind mitigation, 4-point or home inspection this week. '
             '<a href="/orlando-kissimmee/">See openings &rarr;</a></div></div>')
+
+AWAY_JS = """<script>(function(){var d=document.getElementById('pref-date'),m=document.getElementById('pref-date-msg');if(!d)return;
+var t=new Date();d.min=t.toISOString().slice(0,10);
+function chk(){var v=d.value,bad=v>='2026-12-14'&&v<='2026-12-22';m.style.display=bad?'block':'none';d.setCustomValidity(bad?'Fully booked Dec 14-22. Please pick Dec 23 or later.':'');}
+d.addEventListener('change',chk);d.addEventListener('input',chk);})();</script>"""
 
 def header(path="/"):
     links = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t in nav_items())
@@ -405,6 +419,7 @@ def build_contact():
     body = f'''<section class="page-hero on-dark"><div class="wrap">{crumbs([(None,"Book")])}
 <h1>Book an inspection</h1><p class="lede">Pick your date and arrival time below; it goes straight onto our calendar. Prefer to talk? Call <a href="tel:{PHONE_TEL}" style="color:#fff">{PHONE}</a> or email <a href="mailto:{EMAIL}" style="color:#fff">{EMAIL}</a>.</p></div></section>
 <section class="bg-white" id="calendar"><div class="wrap narrow">
+{('<div class="callout" style="margin:0 0 28px;border-left:6px solid #6ebe46"><div><h3 style="margin:0">' + AWAY_MSG + '</h3><p style="margin:6px 0 0">' + BACK_MSG + ' Please choose a date on or after Wednesday, December 23.</p></div></div>') if datetime.date.today() <= AWAY_END else ""}
 <p class="kicker">Book online</p><h2>Choose a date and time</h2>
 <p class="note" style="font-size:15px">Open slots are Monday to Saturday. Inspections take 1 to 2 hours on site; you get the full report with photos the same day. Payment by Zelle, cash or check.</p>
 {calendly_inline()}
@@ -421,12 +436,12 @@ def build_contact():
 <label class="full">Property address<input name="property_address" required autocomplete="street-address"></label>
 <label>Service<select name="service">{opts}</select></label>
 <label>Square footage<input name="square_footage" inputmode="numeric"></label>
-<label>Preferred date<input name="preferred_date" type="date"></label>
+<label>Preferred date<input name="preferred_date" type="date" id="pref-date"><span id="pref-date-msg" style="display:none;color:#b42318;font-size:14px;font-weight:600">We're fully booked Dec 14 – 22. Please pick Dec 23 or later.</span></label>
 <label>How did you find us?<select name="source"><option>Google</option><option>Thumbtack</option><option>Realtor</option><option>Insurance agent</option><option>Friend or family</option><option>Other</option></select></label>
 <label class="full">Anything we should know?<textarea name="notes"></textarea></label>
 <div class="full"><button class="btn btn-gold" type="submit">Request my inspection →</button>
 <p class="note">The inspection agreement is signed before the visit; signing locks in your date and time.</p></div>
-</form></div></section>'''
+</form>{"" if datetime.date.today() > AWAY_END else AWAY_JS}</div></section>'''
     page("/contact/", "Book a Home Inspection", "Book a home inspection, wind mitigation, 4-point or mold test in South Florida online. Pick your date and time, Monday to Saturday.", body)
 
 # ================================================================ AREAS
