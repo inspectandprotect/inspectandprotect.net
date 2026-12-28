@@ -281,7 +281,7 @@ def build_home():
 <div class="btn-row"><a class="btn btn-gold" href="/contact/">Schedule Inspection</a><a class="btn btn-line" href="/pricing/">See Our Prices</a></div>
 </div></div>
 <div class="stats">
-<div><strong>5.0 <span class="st">★</span></strong><span>{TOTAL_REVIEWS} reviews · Google + Thumbtack</span></div>
+<div><strong>5.0 <span class="st">★</span></strong><span>{GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</span></div>
 <div><strong>Same-Day</strong><span>Reports with photos</span></div>
 <div><strong>Thermal + Moisture</strong><span>On every inspection</span></div>
 <div><strong>InterNACHI</strong><span>Certified inspector</span></div>
@@ -312,7 +312,7 @@ def build_home():
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">Reviews</p><h2>{TOTAL_REVIEWS} five-star reviews and counting</h2>
+<p class="kicker">Reviews</p><h2>5.0 stars · {GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</h2>
 <div style="margin-top:28px">{reviews_block()}</div>
 </div>{cta_strip()}</section>
 
@@ -408,7 +408,7 @@ PRICING_FAQ = [
 
 def build_reviews():
     body = f'''<section class="page-hero on-dark"><div class="wrap">{crumbs([(None,"Reviews")])}
-<h1>{TOTAL_REVIEWS} five-star reviews</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted. Some Google reviews also appear on Thumbtack, and we count each one once.</p></div></section>
+<h1>5.0 stars · {GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted.</p></div></section>
 <section class="bg-white"><div class="wrap">{reviews_block()}</div></section>{cta_band()}'''
     page("/reviews/", "Reviews – 5.0 on Google and Thumbtack",
          f"Inspect and Protect has {TOTAL_REVIEWS} five-star reviews on Google and Thumbtack from home buyers, sellers, investors and homeowners across South Florida.", body,
