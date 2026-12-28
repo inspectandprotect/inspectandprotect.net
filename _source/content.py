@@ -35,30 +35,14 @@ FACEBOOK_PROFILE = "https://www.facebook.com/profile.php?id=61595726103375"
 # Client reviews shown on the site, copied word for word from the Thumbtack profile.
 # src: "hired" = Hired on Thumbtack, "tt" = review on Thumbtack, "google" = Google review (also shown on Thumbtack)
 REVIEWS = [
-    ("Lacey J.", "Dec 2026", "tt", "",
-     "Excellent communication, punctual service, and great attention to detail. Highly recommend."),
-    ("Christian J.", "", "tt", "",
-     "The inspection report was detailed, organized, and delivered quickly. You can tell they genuinely care about their clients and take pride in their work. Highly recommend Inspect &amp; Protect to anyone looking for a reilable and trustworthy home inspection company!"),
+    ("Ira S.", "Dec 2026", "google", "",
+     "Great Service. Very reputable. I highly recommend Nicolas."),
+    ("Troy H.", "Dec 2026", "google", "Insurance inspection",
+     "I contacted nicholas at I&amp;P for a quick inspection I needed to lower my insurance. He went above and beyond my expectations, got it done and returned to me same day. That was awesome. Thanks to you Nick"),
     ("Gordon T.", "Nov 2026", "tt", "Wind mitigation",
      "Nicholas provided next day service on time and very professionally. We received his wind mitigation report a few hours after his detailed survey was completed. We highly recommend him."),
-    ("Ira S.", "Nov 2026", "google", "Wind mitigation", "Great Service. Very reputable. I highly recommend Nicolas."),
-    ("Brandy K.", "", "tt", "",
-     "I had such a great experience with this company! They were professional, friendly, and very thorough during the inspection. Everything was explained clearly, and the report was detailed and easy to understand."),
-    ("David E.", "", "tt", "",
-     "Inspect and Protect was outstanding throughout the entire process. They responded incredibly fast, got me scheduled for an appointment right away, and kept everything moving smoothly. Excellent communication, reliable service, and very efficient from start to finish. Highly recommend!"),
-    ("Kelly G.", "", "tt", "Condo wind mitigation",
-     "I had an excellent experience working with Nicholas from Inspect &amp; Protect. He was extremely professional, thorough, and knowledgeable throughout the entire inspection process. I needed a wind mitigation inspection for my condo, and he took the time to carefully inspect every window, sliding glass door, and protective feature of the property while also coordinating with the building management to obtain the necessary documentation."),
-    ("Roberto C.", "", "tt", "Wind mitigation, mold &amp; home inspection",
-     "I needed a wind mitigation, mold inspection, and a full home inspection, and Inspect and Protect was able to handle everything in one visit at a great price. The reports were detailed and delivered quickly. Highly recommend!"),
-    ("Troy H.", "", "google", "Insurance inspection",
-     "I contacted Nicholas at I&amp;P for a quick inspection I needed to lower my insurance. He went above and beyond my expectations, got it done and returned me same day. That was awesome. Thanks to you Nick. Sincerely Troy"),
-    ("Antonio S.", "", "tt", "4-point inspection",
-     "My insurance company wanted me to do a 4 point inspection and Nicholas from Inspect and Protect got it done in one day! I will be doing my next home inspection with Inspect and Protect."),
-    ("Jake H.", "", "tt", "Home inspection",
-     "I was able to get my home inspection the exact same day I called and my inspection report. I will be using this company for all my home inspections going forward."),
-    ("Brent J.", "", "tt", "", "I wish I would've used this guy years ago!"),
-    ("Betty C.", "", "tt", "", "Swift response and AMAZING rates!"),
-    ("Daniel V.", "", "google", "", "Nice"),
+    ("Christian M.", "Nov 2026", "hired", "Insurance inspection",
+     "He contacted immediately after I placed tge request and arrived ontime and did what he needed to do very professionally."),
     ("Timo R.", "Oct 2026", "hired", "Home, 4-point &amp; wind mitigation",
      "Very happy with this service. We got a full inspection including the 4point and wind inspection and are more than happy. Inspect &amp; protect really took a lot of time to explain everything, delivered a very detailed report in record time and communication was top notch."),
     ("Jen P.", "Oct 2026", "hired", "Home inspection",
@@ -79,9 +63,25 @@ REVIEWS = [
      "Prompt, Comprehensive and Professional! Thanks to Nicholas we were able to narrow down which items needed attention."),
     ("Jess P.", "May 2026", "tt", "Real estate agent",
      "Amazing experience , very knowledgeable &amp; honest. Will definitely be using every time for my buyers"),
+    ("Kelly G.", "Jun 2026", "tt", "Condo wind mitigation",
+     "I had an excellent experience working with Nicholas from Inspect &amp; Protect. He was extremely professional, thorough, and knowledgeable throughout the entire inspection process. I needed a wind mitigation inspection for my condo, and he took the time to carefully inspect every window, sliding glass door, and protective feature of the property while also coordinating with the building management to obtain the necessary documentation.<br><br>Nicholas kept me informed every step of the way, answered all of my questions promptly, and delivered a detailed report that was easy to understand and submit to my insurance company. His attention to detail and commitment to making sure everything was documented correctly gave me a lot of confidence in the final product.<br><br>If you’re looking for a reliable, responsive, and knowledgeable home inspector, I highly recommend Inspect &amp; Protect. I will definitely use Nicholas again in the future and will gladly refer him to friends and family."),
+    ("David E.", "May 2026", "tt", "Home buyer",
+     "Inspect and Protect was outstanding throughout the entire process. They responded incredibly fast, got me scheduled for an appointment right away, and kept everything moving smoothly. Because of their quick turnaround and professionalism, I was able to close on the house before the deadline without any stress. Excellent communication, reliable service, and very efficient from start to finish. Highly recommend!"),
+    ("Roberto C.", "May 2026", "tt", "Home, wind mitigation &amp; mold",
+     "I needed a wind mitigation, mold inspection, and a full home inspection, and Inspect &amp; Protect was able to handle everything in one visit at a great price. They were professional, thorough, and explained everything clearly throughout the process. The reports were detailed and delivered quickly. Highly recommend Inspect &amp; Protect for anyone needing reliable and affordable inspection services!"),
+    ("Brandy K.", "May 2026", "tt", "Home inspection",
+     "I had such a great experience with this company! They were professional, friendly, and very thorough during the inspection. Everything was explained clearly, and the report was detailed and easy to understand. I highly recommend them to anyone looking for a trustworthy home inspector!"),
+    ("Christian J.", "May 2026", "tt", "",
+     "The inspection report was detailed, organized, and delivered quickly. You can tell they genuinely care about their clients and take pride in their work. Highly recommend Inspect &amp; Protect to anyone looking for a reliable and trustworthy home inspection company!"),
+    ("Antonio S.", "Jun 2026", "tt", "4-point inspection",
+     "My insurance company wanted me to do a 4 point inspection and Nicholas from Inspect and Protect got it done in one day! I will be doing my next home inspection with Inspect and Protect."),
+    ("Jake H.", "May 2026", "tt", "Home inspection",
+     "I was able to get my home inspection the exact same day I called and my inspection report. I will be using this company for all my home inspections going forward."),
+    ("Lacey J.", "May 2026", "tt", "",
+     "Excellent communication, punctual service, and great attention to detail. Highly recommend for anyone looking for a trustworthy home inspection company."),
     ("Danielle W.", "Jul 2026", "tt", "",
      "Loved working with this company everything was executed flawlessly, from the consultation to the inspection! They were so professional. Definitely the company to work with!"),
-    ("Roycela M.", "Aug 2026", "google", "",
+    ("Roycela M.", "Aug 2026", "tt", "",
      "Great service! The team was professional, friendly, and easy to work with. They answered all my questions, kept me informed throughout the process, and made everything simple. I highly recommend!"),
     ("Emmanuel R.", "Jun 2026", "tt", "Home inspection",
      "I had the pleasure of having Nicholas from Inspect and Protect as a home inspector and I rate him 5 stars!"),
@@ -92,6 +92,12 @@ REVIEWS = [
     ("Salomon P.", "Jun 2026", "hired", "Condo inspection", "Great service from Nick!"),
     ("Diva N.", "Aug 2026", "google", "", "Amazing service!! 10 out of 10 recommend !!"),
     ("Megan E.", "Aug 2026", "google", "", "Amazing service and pricing!!"),
+    ("Brent J.", "Jun 2026", "tt", "",
+     "I wish I would’ve used this guy years ago!"),
+    ("Betty C.", "May 2026", "tt", "",
+     "Swift response and AMAZING rates!"),
+    ("Daniel V.", "Aug 2026", "google", "",
+     "Nice"),
 ]
 _SRC = {"hired": ("Hired on Thumbtack", THUMBTACK_PROFILE), "tt": ("Thumbtack review", THUMBTACK_PROFILE),
         "google": ("Google review", GOOGLE_PROFILE)}
@@ -106,9 +112,12 @@ def review_feed():
 <figcaption><b>{name}</b><span>{meta}</span><a class="review-src" href="{href}" target="_blank" rel="noopener">{label} ↗</a></figcaption></figure>''')
     return f'<div class="review-feed">{"".join(cards)}</div>'
 
-GOOGLE_RATING, GOOGLE_COUNT = "5.0", 12
+GOOGLE_RATING, GOOGLE_COUNT = "5.0", 14
 THUMBTACK_RATING, THUMBTACK_COUNT = "5.0", 33
-TOTAL_REVIEWS = GOOGLE_COUNT + THUMBTACK_COUNT
+# Thumbtack also shows imported Google reviews. As of Dec 28, 2026, 7 of its 33 are the same reviews
+# as on the Google profile, so they are counted once.
+ON_BOTH = 7
+TOTAL_REVIEWS = GOOGLE_COUNT + THUMBTACK_COUNT - ON_BOTH
 
 # ---------------------------------------------------------------- pricing
 HOME_TIERS = [

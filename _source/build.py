@@ -408,7 +408,7 @@ PRICING_FAQ = [
 
 def build_reviews():
     body = f'''<section class="page-hero on-dark"><div class="wrap">{crumbs([(None,"Reviews")])}
-<h1>{TOTAL_REVIEWS} five-star reviews</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted.</p></div></section>
+<h1>{TOTAL_REVIEWS} five-star reviews</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted. Some Google reviews also appear on Thumbtack, and we count each one once.</p></div></section>
 <section class="bg-white"><div class="wrap">{reviews_block()}</div></section>{cta_band()}'''
     page("/reviews/", "Reviews – 5.0 on Google and Thumbtack",
          f"Inspect and Protect has {TOTAL_REVIEWS} five-star reviews on Google and Thumbtack from home buyers, sellers, investors and homeowners across South Florida.", body,
