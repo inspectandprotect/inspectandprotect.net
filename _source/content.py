@@ -35,6 +35,30 @@ FACEBOOK_PROFILE = "https://www.facebook.com/profile.php?id=61595726103375"
 # Client reviews shown on the site, copied word for word from the Thumbtack profile.
 # src: "hired" = Hired on Thumbtack, "tt" = review on Thumbtack, "google" = Google review (also shown on Thumbtack)
 REVIEWS = [
+    ("Lacey J.", "Dec 2026", "tt", "",
+     "Excellent communication, punctual service, and great attention to detail. Highly recommend."),
+    ("Christian J.", "", "tt", "",
+     "The inspection report was detailed, organized, and delivered quickly. You can tell they genuinely care about their clients and take pride in their work. Highly recommend Inspect &amp; Protect to anyone looking for a reilable and trustworthy home inspection company!"),
+    ("Gordon T.", "Nov 2026", "tt", "Wind mitigation",
+     "Nicholas provided next day service on time and very professionally. We received his wind mitigation report a few hours after his detailed survey was completed. We highly recommend him."),
+    ("Ira S.", "Nov 2026", "google", "Wind mitigation", "Great Service. Very reputable. I highly recommend Nicolas."),
+    ("Brandy K.", "", "tt", "",
+     "I had such a great experience with this company! They were professional, friendly, and very thorough during the inspection. Everything was explained clearly, and the report was detailed and easy to understand."),
+    ("David E.", "", "tt", "",
+     "Inspect and Protect was outstanding throughout the entire process. They responded incredibly fast, got me scheduled for an appointment right away, and kept everything moving smoothly. Excellent communication, reliable service, and very efficient from start to finish. Highly recommend!"),
+    ("Kelly G.", "", "tt", "Condo wind mitigation",
+     "I had an excellent experience working with Nicholas from Inspect &amp; Protect. He was extremely professional, thorough, and knowledgeable throughout the entire inspection process. I needed a wind mitigation inspection for my condo, and he took the time to carefully inspect every window, sliding glass door, and protective feature of the property while also coordinating with the building management to obtain the necessary documentation."),
+    ("Roberto C.", "", "tt", "Wind mitigation, mold &amp; home inspection",
+     "I needed a wind mitigation, mold inspection, and a full home inspection, and Inspect and Protect was able to handle everything in one visit at a great price. The reports were detailed and delivered quickly. Highly recommend!"),
+    ("Troy H.", "", "google", "Insurance inspection",
+     "I contacted Nicholas at I&amp;P for a quick inspection I needed to lower my insurance. He went above and beyond my expectations, got it done and returned me same day. That was awesome. Thanks to you Nick. Sincerely Troy"),
+    ("Antonio S.", "", "tt", "4-point inspection",
+     "My insurance company wanted me to do a 4 point inspection and Nicholas from Inspect and Protect got it done in one day! I will be doing my next home inspection with Inspect and Protect."),
+    ("Jake H.", "", "tt", "Home inspection",
+     "I was able to get my home inspection the exact same day I called and my inspection report. I will be using this company for all my home inspections going forward."),
+    ("Brent J.", "", "tt", "", "I wish I would've used this guy years ago!"),
+    ("Betty C.", "", "tt", "", "Swift response and AMAZING rates!"),
+    ("Daniel V.", "", "google", "", "Nice"),
     ("Timo R.", "Oct 2026", "hired", "Home, 4-point &amp; wind mitigation",
      "Very happy with this service. We got a full inspection including the 4point and wind inspection and are more than happy. Inspect &amp; protect really took a lot of time to explain everything, delivered a very detailed report in record time and communication was top notch."),
     ("Jen P.", "Oct 2026", "hired", "Home inspection",
@@ -76,14 +100,14 @@ def review_feed():
     cards = []
     for name, date, src, svc, text in REVIEWS:
         label, href = _SRC[src]
-        meta = f"{svc} · {date}" if svc else date
+        meta = " · ".join(x for x in (svc, date) if x)
         cards.append(f'''<figure class="review"><div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
 <blockquote>{text}</blockquote>
 <figcaption><b>{name}</b><span>{meta}</span><a class="review-src" href="{href}" target="_blank" rel="noopener">{label} ↗</a></figcaption></figure>''')
     return f'<div class="review-feed">{"".join(cards)}</div>'
 
 GOOGLE_RATING, GOOGLE_COUNT = "5.0", 12
-THUMBTACK_RATING, THUMBTACK_COUNT = "5.0", 31
+THUMBTACK_RATING, THUMBTACK_COUNT = "5.0", 33
 TOTAL_REVIEWS = GOOGLE_COUNT + THUMBTACK_COUNT
 
 # ---------------------------------------------------------------- pricing
