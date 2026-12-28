@@ -118,6 +118,8 @@ THUMBTACK_RATING, THUMBTACK_COUNT = "5.0", 33
 # as on the Google profile, so they are counted once.
 ON_BOTH = 7
 TOTAL_REVIEWS = GOOGLE_COUNT + THUMBTACK_COUNT - ON_BOTH
+# Shown on the site rounded down to the nearest 5, e.g. 40 -> "40+"
+REVIEWS_PLUS = f"{TOTAL_REVIEWS // 5 * 5}+"
 
 # ---------------------------------------------------------------- pricing
 HOME_TIERS = [

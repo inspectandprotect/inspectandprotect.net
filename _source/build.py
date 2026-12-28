@@ -281,7 +281,7 @@ def build_home():
 <div class="btn-row"><a class="btn btn-gold" href="/contact/">Schedule Inspection</a><a class="btn btn-line" href="/pricing/">See Our Prices</a></div>
 </div></div>
 <div class="stats">
-<div><strong>5.0 <span class="st">★</span></strong><span>{GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</span></div>
+<div><strong>5.0 <span class="st">★</span></strong><span>{REVIEWS_PLUS} reviews · Google + Thumbtack</span></div>
 <div><strong>Same-Day</strong><span>Reports with photos</span></div>
 <div><strong>Thermal + Moisture</strong><span>On every inspection</span></div>
 <div><strong>InterNACHI</strong><span>Certified inspector</span></div>
@@ -312,7 +312,7 @@ def build_home():
 </div></section>
 
 <section><div class="wrap">
-<p class="kicker">Reviews</p><h2>5.0 stars · {GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</h2>
+<p class="kicker">Reviews</p><h2>{REVIEWS_PLUS} five-star reviews</h2>
 <div style="margin-top:28px">{reviews_block()}</div>
 </div>{cta_strip()}</section>
 
@@ -340,7 +340,7 @@ def build_home():
 </div></section>
 {cta_band()}'''
     page("/", "Home Inspector Miami &amp; South Florida | Inspect and Protect",
-         f"Licensed Florida home inspector (HI18768) serving Miami-Dade, Broward and Palm Beach. Home inspections from $325, wind mitigation and 4-point $150, mold testing $375. Same-day reports. {TOTAL_REVIEWS} five-star reviews.",
+         f"Licensed Florida home inspector (HI18768) serving Miami-Dade, Broward and Palm Beach. Home inspections from $325, wind mitigation and 4-point $150, mold testing $375. Same-day reports. {REVIEWS_PLUS} five-star reviews.",
          body, [faq_ld(HOME_FAQ), VIDEO_LD])
 
 VIDEO_LD = {"@context": "https://schema.org", "@type": "VideoObject",
@@ -408,10 +408,10 @@ PRICING_FAQ = [
 
 def build_reviews():
     body = f'''<section class="page-hero on-dark"><div class="wrap">{crumbs([(None,"Reviews")])}
-<h1>5.0 stars · {GOOGLE_COUNT} on Google · {THUMBTACK_COUNT} on Thumbtack</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted.</p></div></section>
+<h1>{REVIEWS_PLUS} five-star reviews</h1><p class="lede">Every review on Google and Thumbtack is five stars. Read them where they were posted.</p></div></section>
 <section class="bg-white"><div class="wrap">{reviews_block()}</div></section>{cta_band()}'''
     page("/reviews/", "Reviews – 5.0 on Google and Thumbtack",
-         f"Inspect and Protect has {TOTAL_REVIEWS} five-star reviews on Google and Thumbtack from home buyers, sellers, investors and homeowners across South Florida.", body,
+         f"Inspect and Protect has {REVIEWS_PLUS} five-star reviews on Google and Thumbtack from home buyers, sellers, investors and homeowners across South Florida.", body,
          [breadcrumb_ld([(None, "Reviews")])])
 
 def build_contact():
@@ -537,7 +537,7 @@ def build_service_cities():
                       "provider": {"@id": DOMAIN + "/#business"}, "areaServed": {"@type": "City", "name": f"{name}, FL"},
                       "offers": {"@type": "Offer", "price": s["price_from"].replace("$", ""), "priceCurrency": "USD"}}
             page(sc_path(city, svc), f"{SHORT[svc]} in {name}, FL – {s['price_from']}",
-                 f"{strip_tags(SHORT[svc])} in {name}, FL from a licensed home inspector (HI18768). {s['price_from']}. Same-day reports. {TOTAL_REVIEWS} five-star reviews.",
+                 f"{strip_tags(SHORT[svc])} in {name}, FL from a licensed home inspector (HI18768). {s['price_from']}. Same-day reports. {REVIEWS_PLUS} five-star reviews.",
                  body, [svc_ld, faq_ld(faq), breadcrumb_ld([("/areas/", "Areas"), (f"/areas/{city}/", name), (None, SHORT[svc])])])
 
 # ================================================================ RESOURCES / PARTNERS
